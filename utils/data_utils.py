@@ -27,7 +27,7 @@ def chunk_text(text: str, size: int = CHUNK_SIZE) -> List[str]:
 def build_vectorstore_from_local_docs():
     import os
     from langchain_community.vectorstores import FAISS
-    from langchain_community.embeddings import HuggingFaceEmbeddings
+    from langchain_huggingface import HuggingFaceEmbeddings
     from langchain_text_splitters import RecursiveCharacterTextSplitter
 
     kb_path = "data/knowledge_base"

@@ -2,7 +2,7 @@
 import os
 from dotenv import load_dotenv
 from langchain_community.vectorstores import FAISS
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from services.llm_client import get_llm
@@ -36,7 +36,7 @@ def get_rag_response(query: str):
 
     # --- 2. Retrieve top relevant documents
     retriever = db.as_retriever(search_type="similarity", search_kwargs={"k": 3})
-    docs = retriever._get_relevant_documents(query, run_manager=None)
+    docs = retriever.invoke(query)
     context = "\n\n".join([d.page_content for d in docs]) if docs else "No relevant documents found."
 
     # --- 3️. Prepare prompt for LLM

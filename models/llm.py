@@ -1,10 +1,9 @@
 """
-LLM wrapper using LangChain ChatOpenAI (configured for GPT-OSS model).
-If you want to use the openai library directly, you can adapt this file.
+LLM wrapper using LangChain ChatOpenAI (configured for a Groq/OpenAI-compatible
+endpoint, e.g. llama-3.3-70b-versatile on Groq).
 """
-import os
 from langchain_openai import ChatOpenAI
-from config.config import OPENAI_API_KEY, OPENAI_API_MODEL
+from config.config import OPENAI_API_KEY, OPENAI_API_BASE, OPENAI_API_MODEL
 
 def get_llm(temperature: float = 0.2, max_tokens: int = 1024):
     """
@@ -12,6 +11,11 @@ def get_llm(temperature: float = 0.2, max_tokens: int = 1024):
     """
     if not OPENAI_API_KEY:
         raise EnvironmentError("OPENAI_API_KEY not set in environment")
-    # LangChain will pick up key from env var OPENAI_API_KEY by default.
-    llm = ChatOpenAI(model=OPENAI_API_MODEL, temperature=temperature, max_tokens=max_tokens)
+    llm = ChatOpenAI(
+        api_key=OPENAI_API_KEY,
+        base_url=OPENAI_API_BASE,
+        model=OPENAI_API_MODEL,
+        temperature=temperature,
+        max_tokens=max_tokens,
+    )
     return llm

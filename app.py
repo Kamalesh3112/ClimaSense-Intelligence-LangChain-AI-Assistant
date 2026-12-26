@@ -636,42 +636,6 @@ if st.button("Send") and user_input.strip():
             st.session_state.messages.append({"role": "assistant", "content": f"⚠️ Error: {e}"})
 
 # ------------------------------------------------------------
-# 💬 Chat Bubble Design (modern Cortex style)
-# ------------------------------------------------------------
-def render_message(msg):
-    if msg["role"] == "assistant":
-        st.markdown(
-            f"""
-            <div style="
-                background:#ffffff;
-                border-left:4px solid #a855f7;
-                border-radius:14px;
-                padding:14px 18px;
-                margin:12px 0;
-                box-shadow:0 4px 10px rgba(0,0,0,0.05);
-                color:#111827;">
-                <b>🤖 Assistant</b><br>{msg['content']}
-            </div>
-            """, unsafe_allow_html=True
-        )
-    else:
-        st.markdown(
-            f"""
-            <div style="
-                background:#ede9fe;
-                border-radius:14px;
-                padding:14px 18px;
-                margin:12px 0;
-                margin-left:auto;
-                color:#4c1d95;
-                max-width:75%;
-                box-shadow:0 4px 10px rgba(124,58,237,0.12);">
-                <b>👤 You</b><br>{msg['content']}
-            </div>
-            """, unsafe_allow_html=True
-        )
-
-# ------------------------------------------------------------
 # Chat Display + Feedback (Cortex-styled bubbles)
 # ------------------------------------------------------------
 st.markdown("### 💬 Conversation History")

@@ -23,7 +23,7 @@ def get_weather_data(user_query: str) -> str:
         wind_speed = current.get("wind_speed_10m", "N/A")
 
         return (
-            f"Current weather conditions (Bengaluru):\n"
+            f"Current weather conditions (Chennai):\n"
             f"• Temperature: {temperature} °C\n"
             f"• Precipitation: {precipitation} mm\n"
             f"• Wind Speed: {wind_speed} m/s\n"

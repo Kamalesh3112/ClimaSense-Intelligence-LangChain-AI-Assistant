@@ -1,7 +1,7 @@
 """
 Embeddings wrapper using HuggingFace / SentenceTransformers via LangChain.
 """
-from langchain.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from config.constants import EMBEDDING_MODEL
 
 def get_embeddings():
